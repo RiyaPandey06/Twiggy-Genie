@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><strong>Twiggy <span>Genie</span></strong><div id="who"></div><button id="reset" hidden title="Clears the chat and cart">New chat</button><button id="logout" hidden>Log out</button></header>
+
+<form id="auth" hidden>
+  <h1>Sign in to order</h1>
+  <label>Email <input name="email" type="email" required></label>
+  <label>Password <input name="password" type="password" minlength="8" required></label>
+  <fieldset id="profile" hidden>
+    <label>City <input name="city" value="Bengaluru"></label>
+    <label>Address <input name="address" placeholder="Flat, street"></label>
+    <label>Diet <select name="diet"><option value="veg">Vegetarian</option><option value="nonveg">Non-veg</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option></select></label>
+    <label>Allergens <input name="allergens" placeholder="peanut, dairy"></label>
+    <label>Default budget (₹) <input name="budget" type="number" value="500" min="50"></label>
+  </fieldset>
+  <button>Log in</button>
+  <button type="button" id="toggle" class="link">New here? Create an account</button>
+  <p id="autherr" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <section id="chat">
+    <div id="log" aria-live="polite"></div>
+    <form id="composer">
+      <button type="button" id="mic" title="Speak your order">🎤</button>
+      <input id="msg" placeholder="Something spicy under ₹300 in 30 minutes, no peanuts" autocomplete="off" maxlength="1000">
+      <button>Send</button>
+    </form>
+  </section>
+  <aside><h2>Your cart</h2><div id="cart"></div><h2>Latest order</h2><div id="order">No orders yet.</div></aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
