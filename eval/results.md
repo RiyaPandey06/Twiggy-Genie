@@ -1,11 +1,12 @@
-Model: openai/gpt-oss-120b. Cases: data/intents.json (31 of 40 completed). Run: 2026-12-21T13:10:26.254Z
+Model: openai/gpt-oss-120b. Cases: data/intents.json (5 of 40 completed). Run: 2026-12-22T15:54:30.916Z
 
 | Metric | Result |
 |---|---|
-| Task success | 24/31 |
+| Task success, strict scoring | 4/5 |
+| Task success, allowing cases with no valid option in the data | 5/5 |
 | Constraint violations | 0 |
 | Cases that errored (not counted above) | 3 |
-| Average tool calls | 2.5 |
-| Latency p50 / p95 (includes rate-limit waits) | 2.5 s / 38.4 s |
-| Tokens in / out | 141838 / 12704 |
-| Cost | set LLM_PRICE_IN and LLM_PRICE_OUT (USD per 1M tokens) |
+| Average tool calls | 2.4 |
+| Latency p50 / p95 (includes rate-limit waits) | 3.2 s / 16.3 s |
+| Tokens in / out | 21367 / 2185 |
+| Cost | $0.0086 |

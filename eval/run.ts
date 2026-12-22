@@ -15,6 +15,7 @@ const cases: any[] = JSON.parse(readFileSync(file, 'utf8'));
 // Checked against the raw dataset: nothing can satisfy these, so offering nothing is correct.
 const NO_OPTION: Record<number, string> = file === 'data/intents.json' ? {
   15: 'no chicken biryani in Delhi', 29: 'no chicken biryani in Pune', 20: 'no veg dessert without tree nuts under ₹150 in Mumbai',
+  34: 'no veg dessert without tree nuts under ₹150 in Hyderabad', 5: 'Pune has no biryani of any kind, so the ₹2,000 question cannot be reached',
 } : {};
 const llm = openAiCompatible();
 const db = await openDb('', undefined); // always a throwaway database
@@ -87,7 +88,7 @@ for (const k of cases) {
     }
     if (!row.reply) row.why.push('empty reply');
     const strict = !row.why.length && !row.violations.length;
-    if (NO_OPTION[k.id]) row.why = row.why.filter(w => w !== 'nothing offered' && w !== 'no cart preview offered');
+    if (NO_OPTION[k.id]) row.why = row.why.filter(w => ['nothing offered', 'no cart preview offered', 'did not ask again above ₹2000'].includes(w) === false);
     row.success = !row.why.length && !row.violations.length;
     Object.assign(row, { strict, note: NO_OPTION[k.id] });
     await mcp.close();
