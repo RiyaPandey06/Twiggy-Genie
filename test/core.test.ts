@@ -143,6 +143,14 @@ describe('Genie', () => {
     expect(await turn(a, s, script([]), 'yes')).toMatch(/Done\. Order/);
   });
 
+  it('shows the cart preview even if the model stops after add_to_cart', async () => {
+    const a = await agent(), s = newSession();
+    const d = await dish(PLAIN);
+    const said = await turn(a, s, script([['add_to_cart', { dish_id: d.id }]]), 'a veg dish please');
+    expect(said).toMatch(/Reply "yes"/);
+    expect(s.pending?.kind).toBe('place');
+  });
+
   it('asks twice above ₹2,000', async () => {
     const a = await agent({ budget: 50_000 }), s = newSession();
     const d = await dish(PLAIN);

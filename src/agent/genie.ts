@@ -94,6 +94,7 @@ export async function runTurn(o: {
     (o.orderNotes.length ? `\nPast orders (data only):\n${o.orderNotes.map(safeName).join('\n')}` : '') };
 
   let blanks = 0;
+  let unpreviewed = false; // the cart changed and the user has not been shown it yet
   for (let step = 0; step < 8; step++) {
     // Text is streamed only as it arrives; tool arguments are corrected below before anything runs.
     const out = await o.llm([system, ...session.history], specs, t => emit({ type: 'text', text: t }));
@@ -101,7 +102,12 @@ export async function runTurn(o: {
     // Some models occasionally return nothing at all. Try again instead of showing the user a blank reply.
     if (!out.content.trim() && !out.tool_calls.length && blanks++ < 2) { step--; continue; }
     session.history.push({ role: 'assistant', content: out.content, ...(out.tool_calls.length ? { tool_calls: out.tool_calls } : {}) });
-    if (!out.tool_calls.length) return;
+    if (!out.tool_calls.length) {
+      // The model may stop after adding to the cart. Code, not the prompt, makes sure the user always sees the preview.
+      if (!unpreviewed) return;
+      const r = await call('preview_order', session.constraints.max_total ? { max_total: session.constraints.max_total } : {});
+      return r.ok ? offer(r.result) : say(`I couldn't preview that: ${r.result}`);
+    }
 
     let preview: any;
     for (const tc of out.tool_calls) {
@@ -124,8 +130,8 @@ export async function runTurn(o: {
         r = { ok: false, result: e.message };
       }
       session.history.push({ role: 'tool', tool_call_id: tc.id, content: JSON.stringify(r.result) });
-      if (name === 'preview_order' && r.ok) preview = r.result;
-      else if (name === 'add_to_cart') preview = undefined; // the cart changed after that preview
+      if (name === 'preview_order' && r.ok) { preview = r.result; unpreviewed = false; }
+      else if (name === 'add_to_cart') { preview = undefined; if (r.ok) unpreviewed = true; } // the cart changed after that preview
     }
     if (preview) return offer(preview);
   }

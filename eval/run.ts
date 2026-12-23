@@ -27,7 +27,7 @@ const base = `http://127.0.0.1:${(server.address() as any).port}`;
 // Resume: keep earlier results from the same model and case file; rerun only missing or errored cases.
 // Delete eval/results.json to start over (do this after changing the code).
 const saved = existsSync('eval/results.json') ? JSON.parse(readFileSync('eval/results.json', 'utf8')) : null;
-const rows: any[] = saved?.model === process.env.LLM_MODEL && saved?.file === file ? saved.rows.filter((r: any) => !r.error) : [];
+const rows: any[] = saved?.model === process.env.LLM_MODEL && saved?.file === file ? saved.rows.filter((r: any) => !r.error && !(process.env.RERUN_FAILED === 'true' && !r.success && !r.note)) : [];
 const delay = Number(process.env.EVAL_DELAY_MS ?? 30_000);
 let errorsInARow = 0;
 if (rows.length) console.log(`Resuming: ${rows.length} of ${cases.length} already done`);
