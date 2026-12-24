@@ -2,7 +2,7 @@
 
 Commerce API, MCP server and ordering agent for Twiggy, in one TypeScript service.
 
-> **Status:** tested on the official v1 dataset with a real LLM (see Results). Live deployment: _add your URL here_.
+> **Status:** tested on the official v1 dataset with a real LLM (see Results). Live deployment: https://twiggy-genie-2vlu.onrender.com/
 
 ## Run
 ```bash
